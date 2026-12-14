@@ -149,7 +149,10 @@ def fit(config: ExperimentConfig, data_dir: str | Path, output_dir: str | Path) 
         "model": config.to_dict()["model"], "training": config.to_dict()["training"],
         "parameter_count": sum(p.numel() for p in model.parameters()),
         "versions": {"torch": str(torch.__version__), "numpy": str(np.__version__)}, "device": device.type,
-        "note": "Separate validation and test metrics; never select the better split per metric. Demo results are not paper results.",
+        "note": (
+            "Validation and test metrics are reported separately. "
+            "Metrics from synthetic data are not empirical results."
+        ),
     }
     write_json(output / "metrics.json", result)
     return result

@@ -412,7 +412,7 @@ def _print_summary(data: PreparedData) -> None:
     print("SHA256 fingerprint:", data.fingerprint)
     print(data.metadata["coverage_note"])
     if data.metadata.get("synthetic"):
-        print("Synthetic software demo only. These results are not paper metrics.")
+        print("Synthetic data; not for empirical evaluation.")
 
 
 def main(argv: Sequence[str] | None = None) -> int:
