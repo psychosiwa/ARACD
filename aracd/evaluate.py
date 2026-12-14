@@ -14,7 +14,7 @@ from .engine import evaluate_model, resolve_device
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Evaluate a saved Dedicated ARACD run (no pickle checkpoints)")
+    parser = argparse.ArgumentParser(description="Evaluate a saved ARACD checkpoint on prepared data")
     parser.add_argument("--checkpoint-dir", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--split", choices=["valid", "test"], default="test")

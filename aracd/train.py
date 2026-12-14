@@ -10,7 +10,7 @@ from .engine import fit
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Train the author's Dedicated ARACD/ARCACD model")
+    parser = argparse.ArgumentParser(description="Train ARACD or ARCACD on prepared response data")
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--data-dir", type=Path, required=True, help="Prepared canonical dataset directory")
     parser.add_argument("--output-dir", type=Path, required=True, help="New empty run directory")

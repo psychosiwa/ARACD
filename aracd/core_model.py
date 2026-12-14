@@ -1,9 +1,4 @@
-"""Dedicated ARACD model definitions extracted from the author's original code.
-
-The five classes retain the historical numerical implementation and state-dict
-names. The public CLI adds validation in config/data.py rather than changing this
-model. See docs/IMPLEMENTATION.md for source-versus-paper differences.
-"""
+"""ARACD core: NCDM backbone, ability residual, and affect modulation."""
 from __future__ import annotations
 
 import math

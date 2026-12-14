@@ -1,4 +1,4 @@
-"""The historical Dedicated multi-backbone wrapper and a validated factory."""
+"""Assemble ARACD with its native NCDM model or another backbone."""
 from __future__ import annotations
 
 import torch
@@ -6,11 +6,11 @@ import torch.nn as nn
 
 from .backbones import build_backbone
 from .config import ModelConfig
-from .dedicated import ARACDNet, ARACDResidualModule, MotivationModule
+from .core_model import ARACDNet, ARACDResidualModule, MotivationModule
 
 
-class DedicatedARACDBackboneWrapper(nn.Module):
-    """Backbone + dedicated ARACD residual and affective guess/slip heads."""
+class ARACDBackboneWrapper(nn.Module):
+    """Add ability-residual correction and affect modulation to a backbone."""
 
     def __init__(
         self,
@@ -119,4 +119,4 @@ def build_model(config: ModelConfig, knowledge_n: int, item_n: int, user_n: int,
     if config.ablation != "full":
         raise ValueError("Historical wrapper is full-model only; use native NCDM for the four ablations")
     backbone = build_backbone(config.backbone, knowledge_n, item_n, user_n, item_q)
-    return DedicatedARACDBackboneWrapper(backbone, knowledge_n, item_n, user_n, **common)
+    return ARACDBackboneWrapper(backbone, knowledge_n, item_n, user_n, **common)

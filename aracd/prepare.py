@@ -260,6 +260,7 @@ def prepare_acd_json(
         },
         "q_source": "union_of_provided_item_knowledge_annotations_across_splits_not_target_labels",
         "id_vocabulary": "one_based_offsets_preserving_source_counts_and_gaps",
+        # Keep the serialized value stable for existing dataset fingerprints.
         "history_features": "ignored; Dedicated ARACD never uses history features",
         "affect_dim": 4,
         "affect_semantics": "Externally supplied affect prediction/annotation targets; not verified human emotional ground truth.",
@@ -416,7 +417,7 @@ def _print_summary(data: PreparedData) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Prepare local Dedicated ARACD data; never overwrite nonempty output")
+    parser = argparse.ArgumentParser(description="Convert local data to the ARACD input format")
     subparsers = parser.add_subparsers(dest="command", required=True)
     acd = subparsers.add_parser("acd-json", help="one-based ACD JSON with complete 4D affect targets")
     csv = subparsers.add_parser("csv", help="existing MAP CSV splits, without affect targets")

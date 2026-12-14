@@ -1,4 +1,4 @@
-"""Validated, CPU-resident canonical data for Dedicated ARACD.
+"""Validated, CPU-resident interaction data for ARACD.
 
 The five required files are metadata.json, q_matrix.npy, and the three
 train/valid/test.npz archives. IDs in this format are zero based. Fingerprints

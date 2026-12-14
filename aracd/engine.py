@@ -1,4 +1,4 @@
-"""A small training loop around the unchanged Dedicated models."""
+"""ARACD training, checkpoint selection, and evaluation."""
 from __future__ import annotations
 
 import random
@@ -13,7 +13,7 @@ from . import __version__
 from .checkpoint import save_checkpoint, write_json
 from .config import ExperimentConfig
 from .data import load_prepared, make_loader
-from .dedicated import MotivationModule
+from .core_model import MotivationModule
 from .metrics import response_metrics, selection_score
 from .model import build_model
 
